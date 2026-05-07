@@ -1,31 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="/pages/favicon.ico" />
-    <link rel="stylesheet" href="xterm.css" />
-    <script src="xterm.js"></script>
-    <script src="xterm-addon-search.js"></script>
-    <script src="lib/xterm-addon-search-bar.js"></script>
-    <style></style>
-    <title>todolist</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm/css/xterm.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-search"></script>
+    <script src="./xterm-addon-search-bar.js"></script>
+    <title>xterm-addon-search-bar</title>
     <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+      }
+      .item {
+        width: 50%;
+        box-sizing: border-box;
+      }
       .search {
-        border-radius: 10px;
         width: 100%;
         font-size: 20px;
         line-height: 1.2;
         padding: 7px 20px;
         cursor: pointer;
-        background: #efefef;
-        margin-top: 20px;
+        border: none;
+        border: 2px solid #ccc;
+        border-top: 0;
       }
     </style>
     <body>
-      <div id="terminal"></div>
-      <button class="search">Click on me to find</button>
+      <div class="container">
+        <div class="item">
+          <div id="terminal1"></div>
+          <button class="search" id="search1">Click btn or press Ctrl+F to find</button>
+        </div>
+        <div class="item">
+          <div id="terminal2"></div>
+          <button class="search" id="search2">Click btn or press Ctrl+F to find</button>
+        </div>
+      </div>
       <script>
         const baseTerminalOptions = {
           fontSize: 14,
@@ -35,27 +55,126 @@
           fontFamily: 'Consolas, "Courier New", monospace',
           bellStyle: 'sound',
           cursorBlink: true,
-          theme: { background: '#263238' },
           rendererType: 'canvas',
-          scrollback: Number.MAX_SAFE_INTEGER
+          scrollback: Number.MAX_SAFE_INTEGER,
+          allowProposedApi: true,
         };
-        var term = new Terminal(baseTerminalOptions);
-        term.open(document.getElementById('terminal'));
-        var searchAddon = new SearchAddon.SearchAddon();
-        var searchbarAddon = new SearchBarAddon.SearchBarAddon({
-          searchAddon
+        var term1 = new Terminal({
+          ...baseTerminalOptions,
+          theme: {
+            black: '#040404',
+            red: '#d84a33',
+            green: '#5da602',
+            yellow: '#eebb6e',
+            blue: '#417ab3',
+            magenta: '#e5c499',
+            cyan: '#bdcfe5',
+            white: '#dbded8',
+            brightBlack: '#685656',
+            brightRed: '#d76b42',
+            brightGreen: '#99b52c',
+            brightYellow: '#ffb670',
+            brightBlue: '#97d7ef',
+            brightMagenta: '#aa7900',
+            brightCyan: '#bdcfe5',
+            brightWhite: '#e4d5c7',
+            background: '#393939',
+            foreground: '#feffff',
+            selectionBackground: '#606060',
+            cursor: '#feffff',
+          }
         });
-        term.loadAddon(searchAddon);
-        term.loadAddon(searchbarAddon);
+        term1.open(document.querySelector('#terminal1'));
+        var searchAddon1 = new SearchAddon.SearchAddon();
+        var searchbarAddon1 = new SearchBarAddon.SearchBarAddon({
+          searchAddon: searchAddon1,
+          theme: {
+            widgetBackground: '#252526',
+            widgetForeground: '#cccccc',
+            widgetShadow: 'rgba(0, 0, 0, 0.36)',
+            inputBackground: '#3c3c3c',
+            inputForeground: '#cccccc',
+            inputOptionActiveBackground: '#585959',
+            inputOptionHoverBackground: '#4c4d4d',
+            toolbarHoverBackground: 'rgba(90, 93, 94, 0.31)',
+          }
+        });
+        term1.loadAddon(searchAddon1);
+        term1.loadAddon(searchbarAddon1);
 
-        term.writeln('Welcome to xterm.js');
-        term.writeln('This is a local terminal emulation, without mock terminal');
-        term.writeln('Type some keys and commands to play around.');
-        term.writeln(`An addon for xterm.js that enables searching the buffer. This addon requires xterm.js and xterm-search-addon v4+.
+        term1.writeln('Welcome to xterm.js');
+        term1.writeln('This is a local terminal emulation, without mock terminal');
+        term1.writeln('Type some keys and commands to play around.');
+        term1.writeln(`An addon for xterm.js that enables searching the buffer. This addon requires xterm.js and xterm-search-addon v4+.
             \r\nHello from \x1B[1;3;31mxterm.js`);
 
-        document.getElementsByTagName('button')[0].addEventListener('click', function() {
-          searchbarAddon.show();
+        document.querySelector('#terminal1').addEventListener('keydown', function (event) {
+          if ((event.ctrlKey || event.metaKey) && event.key === 'f') {
+            event.preventDefault();
+            searchbarAddon1.show();
+          }
+        });
+        document.querySelector('#search1').addEventListener('click', function () {
+          searchbarAddon1.show();
+        });
+
+        var term2 = new Terminal({
+          ...baseTerminalOptions,
+          theme: {
+            black: '#000000',
+            red: '#c82829',
+            green: '#718c00',
+            yellow: '#eab700',
+            blue: '#4271ae',
+            magenta: '#8959a8',
+            cyan: '#3e999f',
+            white: '#ffffff',
+            brightBlack: '#000000',
+            brightRed: '#c82829',
+            brightGreen: '#718c00',
+            brightYellow: '#eab700',
+            brightBlue: '#4271ae',
+            brightMagenta: '#8959a8',
+            brightCyan: '#3e999f',
+            brightWhite: '#ffffff',
+            background: '#e8e8e8',
+            foreground: '#4d4d4c',
+            selectionBackground: '#d6d6d6',
+            cursor: '#4d4d4c',
+          }
+        });
+        term2.open(document.querySelector('#terminal2'));
+        var searchAddon2 = new SearchAddon.SearchAddon();
+        var searchbarAddon2 = new SearchBarAddon.SearchBarAddon({
+          searchAddon: searchAddon2,
+          theme: {
+            widgetBackground: '#f3f3f3',
+            widgetForeground: '#616161',
+            widgetShadow: 'rgba(0, 0, 0, 0.16)',
+            inputBackground: '#ffffff',
+            inputForeground: '#616161',
+            inputOptionActiveBackground: '#e1e1e1',
+            inputOptionHoverBackground: '#cccccc',
+            toolbarHoverBackground: 'rgba(184, 184, 184, 0.31)',
+          }
+        });
+        term2.loadAddon(searchAddon2);
+        term2.loadAddon(searchbarAddon2);
+
+        term2.writeln('Welcome to xterm.js');
+        term2.writeln('This is a local terminal emulation, without mock terminal');
+        term2.writeln('Type some keys and commands to play around.');
+        term2.writeln(`An addon for xterm.js that enables searching the buffer. This addon requires xterm.js and xterm-search-addon v4+.
+            \r\nHello from \x1B[1;3;31mxterm.js`);
+
+        document.querySelector('#terminal2').addEventListener('keydown', function (event) {
+          if ((event.ctrlKey || event.metaKey) && event.key === 'f') {
+            event.preventDefault();
+            searchbarAddon2.show();
+          }
+        });
+        document.querySelector('#search2').addEventListener('click', function () {
+          searchbarAddon2.show();
         });
       </script>
     </body>

@@ -1,14 +1,21 @@
+import terser from '@rollup/plugin-terser';
+import { readFileSync } from 'fs';
+import { dirname, join } from 'path';
 import filesize from 'rollup-plugin-filesize';
-import uglify from 'rollup-plugin-uglify';
-import { minify } from 'uglify-es';
+import { fileURLToPath } from 'url';
 
-import baseConfig from './rollup.config.base';
-import { name, version, author, global } from '../package.json';
+import baseConfig from './rollup.config.base.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+const pkg = JSON.parse(readFileSync(join(__dirname, '../package.json'), 'utf-8'));
+const { name, license, version, author } = pkg;
 
 const banner =
   `${'/*!\n' + ' * '}${name}.js v${version}\n` +
   ` * (c) 2018-${new Date().getFullYear()} ${author}\n` +
-  ` * Released under the MIT License.\n` +
+  ` * Released under the ${license} License.\n` +
   ` */`;
 
 export default [
@@ -18,15 +25,15 @@ export default [
       {
         file: `lib/${name}.cjs.js`,
         format: 'cjs',
-        banner
+        banner,
       },
       {
         file: `lib/${name}.esm.js`,
         format: 'es',
-        banner
-      }
+        banner,
+      },
     ],
-    plugins: [...baseConfig.plugins, filesize()]
+    plugins: [...baseConfig.plugins, filesize()],
   },
   {
     ...baseConfig,
@@ -34,21 +41,18 @@ export default [
       {
         file: `lib/${name}.js`,
         format: 'umd',
-        name: global,
-        banner
-      }
+        name: 'SearchBarAddon',
+        banner,
+      },
     ],
     plugins: [
       ...baseConfig.plugins,
-      uglify(
-        {
-          compress: {
-            drop_console: true
-          }
+      terser({
+        compress: {
+          drop_console: true,
         },
-        minify
-      ),
-      filesize()
-    ]
-  }
+      }),
+      filesize(),
+    ],
+  },
 ];
