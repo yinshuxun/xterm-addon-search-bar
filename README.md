@@ -1,3 +1,5 @@
+
+
 ## xterm-addon-search-bar
 
 [![Build Status](https://github.com/yinshuxun/xterm-addon-search-bar/workflows/ci/badge.svg?branch=master&event=push)](https://github.com/yinshuxun/xterm-addon-search-bar/actions)
@@ -18,11 +20,11 @@ npm install --save xterm-addon-search-bar
 ```ts
 import { Terminal } from 'xterm';
 import { SearchAddon } from 'xterm-addon-search';
-import { SearchAddonBar } from 'xterm-addon-search-bar';
+import { SearchBarAddon } from 'xterm-addon-search-bar';
 
 const terminal = new Terminal();
 const searchAddon = new SearchAddon();
-const searchAddonBar = new SearchAddonBar({searchAddon});
+const searchAddonBar = new SearchBarAddon({searchAddon});
 terminal.loadAddon(searchAddon);
 terminal.loadAddon(searchAddonBar);
 // Can be uesd in a action as click
